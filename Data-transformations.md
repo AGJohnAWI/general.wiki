@@ -2,6 +2,8 @@
 
 Author: Cora Hörstmann
 
+The following are just a few examples of approaches to make statistical analysis in microbial ecology meaningful. 
+
 ## 1. Microbial sequencing data
 
 ### 1.1. Alpha diversity
@@ -47,7 +49,7 @@ sum(d == 0) #filter out low abundance ASVs
 
 d.1 <- data.frame(d[which(apply(d, 1, function(x){mean(x)}) > count),], 
                     check.names=F) 
-d.czm <- cmultRepl(t(d.1),  label=0, method="CZM") #CZM is a Bayesian toll for count zeros in compositional datasets. Needs to be done when you want to do a log ratio transformation afterwards cause t cannot deal with 0s.
+d.czm <- cmultRepl(t(d.1),  label=0, method="CZM") #CZM is a Bayesian toll for count zeros in compositional datasets. Needs to be done when you want to do a log-ratio transformation afterwards because log-transformations cannot deal with 0s.
 d.clr <- t(apply(d.czm, 1, function(x){log(x) - mean(log(x))})) #centered log ratio transformation
 mi <- t(d.clr)
 d.clrdata <- data.matrix(mi)
