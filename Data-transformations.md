@@ -76,3 +76,5 @@ moves the sample mean to 0 and the standard deviation to 1
 [Gloor et al. 2017](https://doi.org/10.3389/fmicb.2017.02224) Microbiome Datasets Are Compositional: And This Is Not Optional
 
 [Chao et al. 2014](https://doi.org/10.1890/13-0133.1) Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies
+
+always helpful: https://mb3is.megx.net/gustame
