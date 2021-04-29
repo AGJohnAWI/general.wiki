@@ -63,7 +63,7 @@ detach("package:vegan", unload=TRUE)
 
 ```
 
-## (2) Environmental Metadata
+## 2). Environmental Metadata
 
 ### z-scoring
 
