@@ -3,6 +3,7 @@
 Author: Cora Hörstmann
 
 The following are just a few examples of approaches to make statistical analysis in microbial ecology meaningful. 
+🦊 
 
 ## 1. Microbial sequencing data
 
