@@ -2,13 +2,29 @@
 
 Author: Cora Hörstmann
 
-(1) Microbial sequencing data
+## 1. Microbial sequencing data
 
-* Why?
+### 1.1. Alpha diversity
 
-* When?
+* _Why?_
 
-* How?
+different sequencing depths can provide false estimations of true environmental diversity
+
+* _How?_
+
+Rarefaction curves, random subsampling 
+Calculate Hill numbers for each sample in your data
+
+R: [iNEXT package](http://johnsonhsieh.github.io/iNEXT/)
+
+
+### 1.2. Beta diversity; taxonomic compositions, dissimilarity analysis
+
+* _Why?_
+
+Microbial sequencing data is compositional, due to technology. 
+
+* _How?_
 
 ## **CLR transformation**
 
@@ -19,7 +35,7 @@ G(x) = \sqrt[n]{ x1 * x2 ... * xn }
 **Advantage:** The sample space are real numbers, thus the information about total amount of samples is preserved in the analysis. 
 
 ```
-clr <- function(ÀSV_count, count){
+clr <- function(ASV_count, count){
 
   suppressPackageStartupMessages(require(vegan))
   packageVersion("vegan")
@@ -47,10 +63,14 @@ detach("package:vegan", unload=TRUE)
 
 ```
 
-(2) Environmental Metadata
+## (2) Environmental Metadata
 
+### z-scoring
 
+moves the sample mean to 0 and the standard deviation to 1
 
-Resources:
+`lapply(meta_mixo.z[z_score], function(x) {y <-scale(x, center = TRUE, scale = TRUE)})`
+
+## Resources:
 
 [Gloor et al. 2017](https://doi.org/10.3389/fmicb.2017.02224) Microbiome Datasets Are Compositional: And This Is Not Optional
