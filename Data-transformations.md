@@ -5,21 +5,58 @@ Author: Cora Hörstmann
 The following are just a few examples of approaches to make statistical analysis in microbial ecology meaningful. 
 🦊 
 
+![Data_trans1 k](https://user-images.githubusercontent.com/44617344/116661241-6df5a080-a994-11eb-9380-ef9d48e50447.jpg)
+
+
 ## 1. Microbial sequencing data
 
 ### 1.1. Alpha diversity
 
 * _Why?_
 
-different sequencing depths can provide false estimations of true environmental diversity
+different sequencing depths can provide false estimations of true environmental diversity.
+
+Imagine you record the species in the water to assess the diversity in this location, but you would use different time lengths for recording the species you detect. 
+
+
+![Data_trans2](https://user-images.githubusercontent.com/44617344/116661567-ed836f80-a994-11eb-8997-593cc6e134a8.jpg)
 
 * _How?_
 
-Rarefaction curves, random subsampling 
+Rarefaction curves, random subsampling. 
+![Data_trans3](https://user-images.githubusercontent.com/44617344/116662228-cbd6b800-a995-11eb-9fd1-2c72f5850ab4.jpg)
+
 Calculate Hill numbers for each sample in your data
 
 R: [iNEXT package](http://johnsonhsieh.github.io/iNEXT/)
 
+```
+diversity_iNEXT<-function(abundance){
+  suppressPackageStartupMessages(require("dplyr"))
+  suppressPackageStartupMessages(require("vegan"))
+  require(iNEXT)
+  print(packageVersion("iNEXT"))
+  
+iNEXT_diversity = iNEXT(abundance, q=0,datatype = "abundance", conf = 0.95,nboot = 10)
+iNEXT_diversity = iNEXT_diversity$AsyEst
+iNEXT_diversity_observed = iNEXT_diversity[,c(1:3)]
+iNEXT_diversity_observed = spread(iNEXT_diversity_observed, Diversity, Observed)
+
+iNEXT_diversity_observed = iNEXT_diversity_observed%>%
+  dplyr::rename(Richness = `Species richness`)%>%
+  dplyr::rename(Shannon = `Shannon diversity`)%>%
+  dplyr::rename(Simpson = `Simpson diversity`)
+iNEXT_diversity_observed$Site <- as.character(iNEXT_diversity_observed$Site)
+
+iNEXT_diversity_observed <- as_tibble(iNEXT_diversity_observed)
+
+return(iNEXT_diversity_observed)
+
+detach("package:iNEXT", unload=TRUE)
+detach("package:dplyr", unload=TRUE)
+}
+
+```
 
 ### 1.2. Beta diversity; taxonomic compositions, dissimilarity analysis
 
@@ -27,11 +64,15 @@ R: [iNEXT package](http://johnsonhsieh.github.io/iNEXT/)
 
 Microbial sequencing data is compositional, due to technology. 
 
+![Data_trans4](https://user-images.githubusercontent.com/44617344/116662927-b31ad200-a996-11eb-9767-f727b3289a14.jpg)
+
+
 * _How?_
 
 ## **CLR transformation**
 
-x(CLR) = [log(x1/G(x), log(x2/G(x), ... log(xn/G(x)]
+x(CLR) = [log(x1/G(x), log(x2/G(x), ... log(xn/G(x)] 
+![Data_trans5](https://user-images.githubusercontent.com/44617344/116663354-46ec9e00-a997-11eb-90a1-8e3b7e246834.jpg)
 
 G(x) = \sqrt[n]{ x1 * x2 ... * xn }
 
