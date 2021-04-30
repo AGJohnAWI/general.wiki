@@ -1,6 +1,6 @@
 # Data transformations in microbial analyses
 
-Author: Cora Hörstmann
+Author: **Cora Hörstmann**
 
 The following are just a few examples of approaches to make statistical analysis in microbial ecology meaningful. 
 🦊 
@@ -110,6 +110,8 @@ detach("package:vegan", unload=TRUE)
 ## 2). Environmental Metadata
 
 ### z-scoring
+
+![Data_trans6](https://user-images.githubusercontent.com/44617344/116664406-b747ef00-a998-11eb-86e8-8487638b96ce.jpg)
 
 moves the sample mean to 0 and the standard deviation to 1
 
