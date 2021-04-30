@@ -2,7 +2,7 @@
 
 Author: **Cora Hörstmann**
 
-The following are just a few examples of approaches to make statistical analysis in microbial ecology meaningful. 
+The following are just a few examples of approaches to make statistical analyses in microbial ecology meaningful. 
 🦊 
 
 ![Data_trans1 k](https://user-images.githubusercontent.com/44617344/116661241-6df5a080-a994-11eb-9380-ef9d48e50447.jpg)
